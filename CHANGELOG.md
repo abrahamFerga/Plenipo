@@ -59,6 +59,11 @@ build consumer conformance tested and the one a product pins to consume a fix be
 
 ### Fixed
 
+- **The workspace's Admin ↗ link opens the admin console under Aspire (#94).** Both AppHosts set
+  `VITE_ADMIN_URL` to `{admin endpoint}/admin`, but the admin-ui Vite dev server serves its
+  `/admin/` base and answers the slashless path with a 404, so the link was dead in the documented
+  run mode. The URL now keeps the trailing slash, as do the two-dev-server URLs in
+  `GETTING_STARTED.md`, `README.md` and `frontend/plenipo-ui/.env.example`.
 - **The agent hub carries the configured client's dev identity, not a frozen `system_admin` (#215).**
   `createAgentConnection` stamped the shared `devAuthHeaders` constant onto every dev-mode SignalR
   connection regardless of `configureClient({ authHeaders })`, so a product's dev-identity picker

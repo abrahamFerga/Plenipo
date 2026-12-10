@@ -45,7 +45,7 @@ console** (`@plenipo/admin-ui`), both Vite dev servers pointed at the API — pl
 cd frontend
 pnpm install
 pnpm dev                    # domain UI    → http://localhost:5173
-pnpm dev:admin              # admin console → http://localhost:5174/admin   (in a second terminal)
+pnpm dev:admin              # admin console → http://localhost:5174/admin/  (in a second terminal)
 ```
 
 ```bash
@@ -55,7 +55,7 @@ EXPO_PUBLIC_API_BASE=http://192.168.1.x:8080 pnpm -C frontend/mobile-app start
 
 Both default to the API at `http://localhost:8080` (override with `VITE_API_BASE` — see `.env.example`).
 Running the two dev servers on separate ports, the cross-navigation links don't line up by default; to make
-**Admin ↗** (domain UI) and **← Workspace** (admin console) point at each other, set `VITE_ADMIN_URL=http://localhost:5174/admin`
+**Admin ↗** (domain UI) and **← Workspace** (admin console) point at each other, set `VITE_ADMIN_URL=http://localhost:5174/admin/`
 and `VITE_WORKSPACE_URL=http://localhost:5173` (see each app's `.env.example`). The one-command Aspire flow
 below wires these automatically.
 
@@ -66,7 +66,7 @@ Open **http://localhost:5173** (the domain UI) and you can:
 - Switch modules (Finance / Nutrition / Legal) and see server-driven tabs — Finance ships with a sample
   ledger, so its **Transactions** and **Budgets** tabs are populated out of the box.
 - Click **Admin ↗** (you're the seeded `system_admin`) to open the **admin console** at
-  **http://localhost:5174/admin**: a schema-driven **Roles** editor with the live permission map as an
+  **http://localhost:5174/admin/**: a schema-driven **Roles** editor with the live permission map as an
   in-page reference (toggle what each role grants — try giving `user` the `chat.approvals.manage`
   permission and watch the approvals gate open for that role), **Users**, per-tenant **Modules** and
   **Integrations** (connectors), **Tenants**, **AI Settings** (switch provider/model at runtime, BYO
@@ -82,7 +82,7 @@ real model would, so you can witness Plenipo's signature capability immediately:
 1. In **Finance**, send: *"Summarize my spending using a tool."* The assistant actually calls the
    `summarize_spending` tool over the demo ledger, so it comes back with real category totals (try
    *"Am I over budget on anything?"* too — Dining and Entertainment are). In the **admin console**
-   (**Admin ↗**, at :5174/admin), open **Audit Log** — the invocation is recorded (who, which tool, the
+   (**Admin ↗**, at :5174/admin/), open **Audit Log** — the invocation is recorded (who, which tool, the
    permission it required, success, duration).
 2. Now send: *"Record a transaction for me."* Recording money is a **side-effecting** tool, so the agent
    is **blocked pending your approval** — it never auto-runs. Approve or reject it from the **Approvals**
