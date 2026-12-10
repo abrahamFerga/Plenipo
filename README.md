@@ -158,7 +158,7 @@ chat-provider API key. Azure managed identity and local Ollama remain keyless de
 cd frontend
 pnpm install
 pnpm dev          # @plenipo/ui — the end-user domain shell, on http://localhost:5173
-pnpm dev:admin    # @plenipo/admin-ui — the admin console, on http://localhost:5174/admin
+pnpm dev:admin    # @plenipo/admin-ui — the admin console, on http://localhost:5174/admin/
 ```
 
 The admin console is a separate surface from the domain UI. In an integrated host it is served at `/admin`

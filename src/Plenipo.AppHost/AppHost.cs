@@ -71,10 +71,11 @@ var admin = builder.AddViteApp("plenipo-admin-ui", "../../frontend/admin-ui")
     .WithEnvironment("VITE_WORKSPACE_URL", workspace.GetEndpoint("http"))
     .WithExternalHttpEndpoints();
 
-// The workspace's "Admin" link targets the admin console (Vite serves it under its /admin base).
+// The workspace's "Admin" link targets the admin console. Vite serves it under its "/admin/" base and
+// answers the slashless "/admin" with a 404, so the URL keeps the trailing slash.
 workspace.WithEnvironment(
     "VITE_ADMIN_URL",
-    ReferenceExpression.Create($"{admin.GetEndpoint("http")}/admin"));
+    ReferenceExpression.Create($"{admin.GetEndpoint("http")}/admin/"));
 
 // Teach the API's CORS policy the front-end origins. Aspire assigns the UI ports dynamically, so
 // reference their endpoints; the fixed localhost ports cover running `pnpm dev` outside Aspire.
